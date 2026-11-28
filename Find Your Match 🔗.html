@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find Your Match 🔗</title>
+<style>
+:root{--bg:#070b1a;--bg2:#0d1430;--panel:#121a3a;--line:#243063;--blue:#2f7bff;--purple:#8b5cf6;--white:#f4f7ff;--mute:#9aa7d6;--ok:#34d399;--bad:#fb7185;
+box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:radial-gradient(1100px 600px at 85% -10%,#2a1a6b55,transparent 60%),radial-gradient(900px 500px at -10% 10%,#12358f55,transparent 60%),var(--bg);color:var(--white);font:16px/1.55 "Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;min-height:100vh}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#070b1acc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+nav b{font-weight:800}
+nav .links{display:flex;gap:4px;overflow-x:auto}
+nav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:14px;padding:6px 12px;border-radius:99px;white-space:nowrap}
+nav a:hover{color:#fff;background:var(--panel)}
+.hero{padding:64px 0 40px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(44px,8vw,88px);font-weight:900}
+.hero h1 span{display:block;background:linear-gradient(90deg,var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(18px,2.4vw,24px);color:var(--mute);margin:18px 0 26px;max-width:30ch}
+.pair{position:relative;height:250px}
+.pair .c{position:absolute;width:62%;padding:18px;border-radius:22px;border:2px solid;font-weight:700;display:flex;flex-direction:column;justify-content:space-between;min-height:130px}
+.pair small{font-size:12px;font-weight:700;letter-spacing:.04em;opacity:.8}
+.pair .a{left:0;top:0;background:#0f2257;border-color:var(--blue);font-size:26px;animation:snapA 1.1s .3s cubic-bezier(.2,.9,.2,1) both}
+.pair .b{right:0;bottom:0;background:#251757;border-color:var(--purple);font-size:15px;animation:snapB 1.1s .3s cubic-bezier(.2,.9,.2,1) both}
+.pair .lk{position:absolute;left:50%;top:50%;translate:-50% -50%;font-size:40px;z-index:2;animation:pop .5s 1.2s both}
+@keyframes snapA{from{transform:translate(-30px,-24px) rotate(-8deg);opacity:0}}
+@keyframes snapB{from{transform:translate(30px,24px) rotate(8deg);opacity:0}}
+@keyframes pop{from{scale:0}}
+.btn{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 20px;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--blue),var(--purple));transition:transform .15s,box-shadow .15s;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px #5b4bff55}
+.btn:active{transform:none}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--white)}
+.btn.ghost:hover{border-color:var(--blue);box-shadow:none;background:var(--panel)}
+.btn.sm{padding:8px 14px;font-size:14px;border-radius:10px}
+.btn.big{font-size:18px;padding:16px 28px}
+:focus-visible{outline:3px solid #8fb4ff;outline-offset:2px}
+section{padding:44px 0}
+section>.wrap>h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+.lead{color:var(--mute);margin:0 0 24px;max-width:60ch}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;transition:border-color .2s,transform .2s}
+.rule:hover{border-color:var(--purple);transform:translateY(-3px)}
+.rule i{font-style:normal;font-size:28px;display:block;margin-bottom:10px}
+.rule h3{font-size:19px;margin-bottom:6px}
+.rule p{margin:0;color:var(--mute);font-size:15px}
+.win{margin-top:16px;padding:16px 20px;border-radius:18px;background:linear-gradient(135deg,#2f7bff22,#8b5cf622);border:1px solid var(--purple);font-weight:600}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px}
+.row{display:grid;grid-template-columns:34px 1fr 1.4fr auto;gap:10px;align-items:start;margin-bottom:12px;animation:in .25s both}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.row .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--bg2);border:1px solid var(--line);color:var(--mute);margin-top:6px}
+.row label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:4px}
+.row.hd{font-size:12px;font-weight:700;color:var(--mute);margin-bottom:6px}
+textarea,input[type=text],input[type=number]{width:100%;font:inherit;color:var(--white);background:var(--bg2);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical}
+textarea{min-height:44px}
+textarea:focus,input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px #2f7bff33}
+.t{border-left:4px solid var(--blue)}
+.d{border-left:4px solid var(--purple)}
+.acts{display:flex;gap:6px;margin-top:2px}
+.ib{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg2);color:var(--white);cursor:pointer;font-size:16px;transition:.15s}
+.ib:hover{border-color:var(--purple);background:var(--panel)}
+.ib.del:hover{border-color:var(--bad)}
+.thumb{margin-top:6px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.thumb img{height:44px;border-radius:8px;border:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.grow{flex:1}
+.meta{color:var(--mute);font-size:14px}
+#out{display:none}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.stat{display:flex;gap:16px;color:var(--mute);font-weight:600;font-size:15px;margin-bottom:16px;flex-wrap:wrap}
+.stat b{color:var(--white)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.card{position:relative;border-radius:20px;padding:14px 16px 16px;min-height:170px;display:flex;flex-direction:column;border:2px solid;animation:deal .4s both;transition:transform .2s,box-shadow .2s;overflow:hidden}
+.card:hover{transform:translateY(-4px) rotate(-.6deg)}
+@keyframes deal{from{opacity:0;transform:translateY(14px) scale(.96)}}
+.card .top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;margin-bottom:10px}
+.card .body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;font-weight:700;word-break:break-word}
+.card img{max-width:100%;max-height:110px;border-radius:10px;object-fit:contain}
+.card.concept{background:linear-gradient(160deg,#10286a,#0a1744);border-color:var(--blue)}
+.card.concept .body{font-size:22px;font-weight:800}
+.card.concept .top{color:#8fb4ff}
+.card.def{background:linear-gradient(160deg,#2a1a6e,#190f48);border-color:var(--purple)}
+.card.def .body{font-size:15px;font-weight:600;line-height:1.4}
+.card.def .top{color:#c4b0ff}
+.card .no{background:#ffffff1a;border-radius:99px;padding:2px 9px}
+.key{margin-top:22px;display:none}
+.key.on{display:block}
+.key table{width:100%;border-collapse:collapse;font-size:14px}
+.key td,.key th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.key th{color:var(--mute);font-size:12px}
+.warn{color:var(--bad);font-size:14px;margin:0 0 12px;font-weight:600}
+/* deal overlay */
+#deal{position:fixed;inset:0;background:#040712ee;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;flex-direction:column;gap:18px;text-align:center}
+#deal.on{display:flex}
+#deal .stage{width:min(340px,100%);min-height:300px;display:grid}
+#deal .card{min-height:300px;animation:flip .45s both}
+#deal .card.concept .body{font-size:32px}
+#deal .card.def .body{font-size:19px}
+#deal .back{border:2px dashed var(--line);border-radius:20px;display:grid;place-items:center;font-size:56px;color:var(--mute);background:var(--panel)}
+@keyframes flip{from{transform:rotateY(90deg);opacity:0}}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));translate:-50% 0;background:var(--panel);border:1px solid var(--purple);padding:12px 18px;border-radius:14px;font-weight:600;z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.on{opacity:1}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14px;text-align:center}
+@media(max-width:760px){
+.hero{grid-template-columns:1fr;padding-top:36px}.pair{height:210px}
+.row{grid-template-columns:30px 1fr;}
+.row .n{grid-row:span 3}.row .acts{grid-column:2}
+.row.hd{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* PRINT */
+.print-only{display:none}
+@media print{
+@page{size:A4;margin:10mm}
+html,body{background:#fff!important;color:#000!important}
+body *{visibility:hidden}
+#out,#out .grid,#out .grid *{visibility:visible}
+#out{display:block!important;position:absolute;left:0;top:0;width:100%;padding:0}
+#out .toolbar,#out .stat,#out .key,#out .warn,#out h2,#out .lead,nav,#deal,#toast,.noprint{display:none!important}
+.wrap{max-width:none;padding:0}
+section{padding:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.card{break-inside:avoid;page-break-inside:avoid;height:62mm;min-height:0;border:1.5px dashed #555!important;border-radius:0;background:#fff!important;color:#000!important;animation:none;transform:none!important;padding:8px 10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.card.concept{box-shadow:inset 0 8px 0 #2f7bff}
+.card.def{box-shadow:inset 0 8px 0 #8b5cf6}
+.card .top{margin-top:6px;color:#333!important}
+.card .no{background:#eee;color:#000}
+.card.concept .body{font-size:20px}
+.card.def .body{font-size:13px}
+.card img{max-height:30mm}
+}
+</style>
+</head>
+<body>
+<nav class="noprint"><div class="wrap"><b>🔗 Find Your Match</b><div class="links"><a href="#rules">Rules</a><a href="#build">Create pairs</a><a href="#out">Cards</a></div></div></nav>
+
+<header class="wrap hero noprint">
+<div>
+<h1>FIND YOUR <span>MATCH 🔗</span></h1>
+<p>One concept. One match. Can you find yours?</p>
+<a class="btn big" href="#build">Create the cards</a>
+</div>
+<div class="pair" aria-hidden="true">
+<div class="c a"><small>CONCEPT</small>Mitochondria</div>
+<div class="lk">🔗</div>
+<div class="c b"><small>MATCH</small>Produces most of the cell’s energy (ATP)</div>
+</div>
+</header>
+
+<section id="rules" class="noprint"><div class="wrap">
+<h2>How to play</h2>
+<p class="lead">Everyone gets one card. Half the room holds a concept, the other half holds what it means. Talk, compare, and find your partner.</p>
+<div class="rules">
+<div class="rule"><i>🎴</i><h3>Get a card</h3><p>Each participant receives one random card. Keep it to yourself until the game starts.</p></div>
+<div class="rule"><i>🚶</i><h3>Move and talk</h3><p>Walk around, describe your card out loud, and listen. You can read it, but don’t just swap cards.</p></div>
+<div class="rule"><i>🔎</i><h3>Find your match</h3><p>A concept pairs with exactly one definition, picture, or meaning. Find the person who holds it.</p></div>
+<div class="rule"><i>🙋</i><h3>Check in</h3><p>When you think you’ve matched, hold hands up together and tell the organizer to check your pair.</p></div>
+</div>
+<div class="win">🏆 The first two pairs to find each other correctly win.</div>
+</div></section>
+
+<section id="build" class="noprint"><div class="wrap">
+<h2>Card generator</h2>
+<p class="lead">Add one row per pair. The left side becomes the concept card, the right side becomes its matching card. You can also attach a picture to the matching side.</p>
+<div class="panel">
+<div class="row hd"><span></span><span>Side 1 · Term / scientific concept</span><span>Side 2 · Definition / meaning / image</span><span></span></div>
+<div id="rows"></div>
+<p class="warn" id="msg" role="alert"></p>
+<div class="bar">
+<button class="btn ghost sm" id="add">＋ Add pair</button>
+<button class="btn ghost sm" id="sample">Load Amarogentin pairs</button>
+<button class="btn ghost sm" id="clear">Clear all</button>
+<span class="grow"></span>
+<span class="meta" id="count"></span>
+<button class="btn big" id="gen">🎲 Generate Random Cards</button>
+</div>
+</div>
+</div></section>
+
+<section id="out"><div class="wrap">
+<h2>Your cards</h2>
+<p class="lead noprint">Cards are shuffled and show no answers. Print them, cut along the dashed lines, and hand them out. Or use Deal to show one card at a time.</p>
+<div class="toolbar noprint">
+<button class="btn" id="print">🖨 Print cards</button>
+<button class="btn ghost" id="dealbtn">🎴 Deal cards one by one</button>
+<button class="btn ghost" id="reshuffle">🔀 Reshuffle</button>
+<button class="btn ghost" id="keybtn">🔑 Organizer answer key</button>
+</div>
+<div class="stat noprint" id="stat"></div>
+<div class="grid" id="grid"></div>
+<div class="key panel noprint" id="key"></div>
+</div></section>
+
+<div id="deal" role="dialog" aria-modal="true" aria-label="Deal cards">
+<div class="meta" id="dealinfo"></div>
+<div class="stage" id="stage"></div>
+<div class="bar" style="justify-content:center;margin:0">
+<button class="btn" id="dnext">Draw next card</button>
+<button class="btn ghost" id="dhide">Hide card</button>
+<button class="btn ghost" id="dreset">Restart deck</button>
+<button class="btn ghost" id="dclose">Close</button>
+</div>
+<div class="meta">Draw a card, let the participant read it, then hide it before the next person.</div>
+</div>
+<div id="toast"></div>
+<footer class="noprint">Find Your Match · university activity toolkit</footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var SAMPLE=[
+["Amarogentin","One of the most bitter compounds in nature"],
+["C29H30O13","Molecular formula of amarogentin"],
+["Secoiridoid","Open-ring iridoid framework"],
+["β-D-glucose","The sugar part of amarogentin"],
+["Biphenyl carboxylic acid","Two linked phenolic rings"],
+["Gentianaceae","Plant family of Gentiana and Swertia"],
+["Gentiana lutea","Yellow gentian, whose roots are the traditional source"],
+["Sinupret","Marketed product containing gentian root"],
+["Hepatoprotective","Protects liver cells from toxins"],
+["Antidiabetic","Improves insulin sensitivity"],
+["Anticancer","Induces cell death (apoptosis) in cancer cells"],
+["Antileishmanial","Active against Leishmania donovani"],
+["Methanol extraction","First step to extract amarogentin from dried gentian roots"],
+["TLC with Fast Red salt","Identification test that gives dark red spots"],
+["HPLC","Confirms identity when the sample co-elutes with the standard"],
+["MAb 1E9 icELISA","Antibody-based test, far more sensitive than HPLC"]
+];
+var pairs=[],cards=[],deck=[],di=0,KEY="fym-pairs-v1";
+function mk(t,d,img){return{t:t||"",d:d||"",img:img||""}}
+function load(){try{var s=localStorage.getItem(KEY);if(s){var a=JSON.parse(s);if(Array.isArray(a)&&a.length)return a}}catch(e){}return null}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(pairs))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toast(m){var t=$("#toast");t.textContent=m;t.className="on";clearTimeout(toast.h);toast.h=setTimeout(function(){t.className=""},2200)}
+function rnd(n){try{var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),x=a[i];a[i]=a[j];a[j]=x}return a}
+function valid(p){return p.t.trim()&&(p.d.trim()||p.img)}
+
+function render(){
+ var h="";
+ pairs.forEach(function(p,i){
+  h+='<div class="row" data-i="'+i+'"><div class="n">'+(i+1)+'</div>'+
+  '<div><label class="noprint" for="t'+i+'">Term / concept</label><textarea class="t" id="t'+i+'" data-f="t" placeholder="e.g. Mitochondria">'+esc(p.t)+'</textarea></div>'+
+  '<div><label for="d'+i+'">Matching definition / meaning</label><textarea class="d" id="d'+i+'" data-f="d" placeholder="e.g. Produces most of the cell’s energy">'+esc(p.d)+'</textarea>'+
+  (p.img?'<div class="thumb"><img src="'+p.img+'" alt="Attached image"><button class="btn ghost sm" data-a="rmimg">Remove image</button></div>':'')+'</div>'+
+  '<div class="acts"><button class="ib" data-a="img" title="Attach image to side 2" aria-label="Attach image to pair '+(i+1)+'">🖼</button><button class="ib del" data-a="del" title="Remove pair" aria-label="Remove pair '+(i+1)+'">✕</button></div></div>';
+ });
+ $("#rows").innerHTML=h;
+ var n=pairs.filter(valid).length;
+ $("#count").textContent=n+" complete pair"+(n===1?"":"s")+" · "+(n*2)+" cards";
+}
+$("#rows").addEventListener("input",function(e){
+ var r=e.target.closest(".row");if(!r)return;
+ pairs[+r.dataset.i][e.target.dataset.f]=e.target.value;save();
+ var n=pairs.filter(valid).length;$("#count").textContent=n+" complete pair"+(n===1?"":"s")+" · "+(n*2)+" cards";
+});
+var fileIn=document.createElement("input");fileIn.type="file";fileIn.accept="image/*";var fileFor=-1;
+fileIn.addEventListener("change",function(){
+ var f=fileIn.files[0];if(!f||fileFor<0)return;
+ var rd=new FileReader();
+ rd.onload=function(){
+  var im=new Image();
+  im.onload=function(){
+   var m=360,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");
+   c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+   c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+   pairs[fileFor].img=c.toDataURL("image/jpeg",.82);save();render();toast("Image attached")
+  };
+  im.onerror=function(){toast("That file isn’t a readable image")};
+  im.src=rd.result
+ };
+ rd.readAsDataURL(f);fileIn.value=""
+});
+$("#rows").addEventListener("click",function(e){
+ var b=e.target.closest("[data-a]");if(!b)return;
+ var i=+b.closest(".row").dataset.i,a=b.dataset.a;
+ if(a==="del"){if(pairs.length>1)pairs.splice(i,1);else pairs[0]=mk();save();render()}
+ if(a==="img"){fileFor=i;fileIn.click()}
+ if(a==="rmimg"){pairs[i].img="";save();render()}
+});
+$("#add").onclick=function(){pairs.push(mk());save();render();var t=document.getElementById("t"+(pairs.length-1));if(t)t.focus()};
+$("#sample").onclick=function(){pairs=SAMPLE.map(function(s){return mk(s[0],s[1])});save();render();toast("Amarogentin pairs loaded")};
+$("#clear").onclick=function(){if(confirm("Remove all pairs?")){pairs=[mk(),mk()];save();render();$("#out").style.display="none";cards=[]}};
+
+function build(){
+ var ok=pairs.filter(valid),msg=$("#msg");
+ var partial=pairs.filter(function(p){return !valid(p)&&(p.t.trim()||p.d.trim()||p.img)}).length;
+ if(ok.length<2){msg.textContent="Add at least 2 complete pairs (both sides filled) to generate cards.";return false}
+ msg.textContent=partial?partial+" incomplete pair"+(partial>1?"s were":" was")+" skipped. Fill both sides to include "+(partial>1?"them":"it")+".":"";
+ var all=[];
+ ok.forEach(function(p,i){
+  all.push({pid:i,type:"concept",text:p.t.trim(),img:""});
+  all.push({pid:i,type:"def",text:p.d.trim(),img:p.img||""});
+ });
+ cards=shuffle(all);
+ cards.forEach(function(c,i){c.no=i+1});
+ deck=shuffle(cards);di=0;
+ return true;
+}
+function cardHTML(c,big){
+ var t=c.type==="concept";
+ return '<article class="card '+(t?"concept":"def")+'"><div class="top"><span>'+(t?"🧬 CONCEPT":"💡 MATCH")+'</span><span class="no">#'+c.no+'</span></div><div class="body">'+(c.img?'<img src="'+c.img+'" alt="">':"")+(c.text?'<span>'+esc(c.text)+'</span>':"")+'</div></article>'
+}
+function show(){
+ var nc=cards.filter(function(c){return c.type==="concept"}).length;
+ $("#stat").innerHTML='<span><b>'+cards.length+'</b> cards</span><span><b>'+nc+'</b> concept</span><span><b>'+nc+'</b> matching</span><span><b>'+nc+'</b> pairs · need '+cards.length+' participants</span>';
+ $("#grid").innerHTML=cards.map(function(c){return cardHTML(c)}).join("");
+ var by={};cards.forEach(function(c){(by[c.pid]=by[c.pid]||[]).push(c)});
+ var k='<h3 style="margin-bottom:6px">Answer key (organizers only)</h3><p class="meta" style="margin:0 0 10px">Use this to verify pairs that call for a check. It is never printed.</p><table><tr><th>Pair</th><th>Concept card</th><th>Matching card</th><th>Concept</th></tr>';
+ Object.keys(by).forEach(function(pid){
+  var a=by[pid].filter(function(c){return c.type==="concept"})[0],b=by[pid].filter(function(c){return c.type==="def"})[0];
+  k+='<tr><td>'+(+pid+1)+'</td><td>#'+a.no+'</td><td>#'+b.no+'</td><td>'+esc(a.text)+'</td></tr>'
+ });
+ $("#key").innerHTML=k+'</table>';
+ $("#out").style.display="block";
+}
+$("#gen").onclick=function(){
+ if(!build())return;show();toast(cards.length+" cards generated");
+ setTimeout(function(){$("#out").scrollIntoView({behavior:"smooth"})},50);
+};
+$("#reshuffle").onclick=function(){if(build()){show();toast("Cards reshuffled")}};
+$("#keybtn").onclick=function(){var k=$("#key");k.classList.toggle("on");if(k.classList.contains("on"))k.scrollIntoView({behavior:"smooth",block:"nearest"})};
+$("#print").onclick=function(){if(!cards.length){toast("Generate cards first");return}window.print()};
+
+/* dealing */
+function dealUI(){
+ $("#dealinfo").textContent=di+" of "+deck.length+" cards dealt";
+ $("#dnext").disabled=di>=deck.length;
+ $("#dnext").style.opacity=di>=deck.length?.5:1;
+}
+function dealBack(msg){$("#stage").innerHTML='<div class="back">'+msg+'</div>'}
+$("#dealbtn").onclick=function(){if(!cards.length)return;$("#deal").classList.add("on");dealBack("🎴");dealUI();$("#dnext").focus()};
+$("#dnext").onclick=function(){
+ if(di>=deck.length)return;
+ $("#stage").innerHTML=cardHTML(deck[di]);di++;dealUI();
+ if(di===deck.length)toast("That was the last card")
+};
+$("#dhide").onclick=function(){dealBack("🙈")};
+$("#dreset").onclick=function(){deck=shuffle(cards);di=0;dealBack("🎴");dealUI();toast("Deck reshuffled")};
+$("#dclose").onclick=function(){$("#deal").classList.remove("on")};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("#deal").classList.remove("on")});
+
+pairs=load()||SAMPLE.map(function(s){return mk(s[0],s[1])});
+render();
+})();
+</script>
+</body>
+</html>
